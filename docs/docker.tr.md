@@ -54,7 +54,7 @@ Panel varsayılan olarak `http://localhost:8080` adresinde çalışır
 
 Servisler:
 
-- `app` — PHP 8.5-FPM (Composer bağımlılıkları imaj derlenirken kurulur;
+- `app` — PHP 8.6-FPM (Composer bağımlılıkları imaj derlenirken kurulur;
   uygulama PHP 8.4+ ister).
 - `worker` — kuyruk işçisi (`queue:work`); Lighthouse toplu tarama, WHOIS,
   backlink gibi arka plan işlerini çalıştırır.

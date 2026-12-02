@@ -57,7 +57,7 @@ The dashboard runs at `http://localhost:8080` by default (change via
 
 Services:
 
-- `app` — PHP 8.5-FPM (Composer dependencies are installed during the
+- `app` — PHP 8.6-FPM (Composer dependencies are installed during the
   image build; the app requires PHP 8.4+).
 - `worker` — queue worker (`queue:work`); runs background jobs such as
   bulk Lighthouse scans, WHOIS and backlink fetches.
