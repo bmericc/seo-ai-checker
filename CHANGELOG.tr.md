@@ -9,6 +9,20 @@ sürüm tag'i için Docker imajları yayınlanır (bkz.
 
 ## [Yayınlanmamış]
 
+## [1.1.4] - 2026-12-02
+
+### Değişenler
+
+- Docker imajı PHP 8.6 üzerinde çalışıyor ve yerel `mbstring` uzantısını
+  içeriyor. PHP 8.6 uyumluluğu için `lcobucci/jwt` 5.7.0 ve
+  `league/oauth2-server` 9.5.0 sürümlerine güncellendi.
+- CI, uygulamayı PHP 8.4, 8.5 ve 8.6 üzerinde test ediyor. CodeQL Action
+  v4.39.5 sürümüne güncellendi.
+- Laravel 13.45.0, Laravel MCP 1.3.0, Symfony DOM Crawler ve CSS Selector
+  8.2.0 sürümlerine güncellendi. Geliştirme araçlarından Laravel Pao 1.1.6,
+  Collision 8.9.6 sürümüne güncellendi.
+- Sayfa alt bilgisi ve MCP sunucusu 1.1.4 sürümünü gösteriyor.
+
 ## [1.1.3] - 2026-11-26
 
 ### Değişenler
@@ -149,7 +163,8 @@ sürüm tag'i için Docker imajları yayınlanır (bkz.
   ve Docker Hub'a (`bmericc/seo-ai-checker`) yayınlanır. Kuyruk işçisi ve
   zamanlayıcı aynı imajı kullanır.
 
-[Yayınlanmamış]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...HEAD
+[Yayınlanmamış]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.0...v1.1.1

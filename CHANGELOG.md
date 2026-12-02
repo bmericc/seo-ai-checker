@@ -8,6 +8,20 @@ every release tag (see [Docker installation steps](docs/docker-install.md)).
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-02
+
+### Changed
+
+- The Docker image runs on PHP 8.6 and includes the native `mbstring`
+  extension. Updated `lcobucci/jwt` to 5.7.0 and `league/oauth2-server`
+  to 9.5.0 for PHP 8.6 compatibility.
+- CI tests the application on PHP 8.4, 8.5, and 8.6. Updated the CodeQL
+  Action to v4.39.5.
+- Updated Laravel to 13.45.0, Laravel MCP to 1.3.0, and the Symfony
+  DOM Crawler and CSS Selector packages to 8.2.0. Updated development
+  tools Laravel Pao to 1.1.6 and Collision to 8.9.6.
+- The footer and MCP server report version 1.1.4.
+
 ## [1.1.3] - 2026-11-26
 
 ### Changed
@@ -144,7 +158,8 @@ First public release.
   and Docker Hub (`bmericc/seo-ai-checker`); queue worker and scheduler use
   the same image.
 
-[Unreleased]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.0...v1.1.1
