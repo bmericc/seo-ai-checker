@@ -66,11 +66,31 @@ if ! grep -q '^APP_KEY=.\+' .env; then
     fi
 fi
 
-# Hazir imaj: app (serve = nginx + php-fpm) her baslangicta bekleyen migration'lari
-# uygular; ilk kurulum ve surum yukseltmesi elle adim gerektirmez.
+# bootstrap/cache ve storage/framework/views Docker named volume'de kalici;
+# kod bind-mount/imaj guncellense de eski derlenmis Blade/config cache
+# orada kalir ve yeni kod gorunmeden eski cikti donmeye devam eder (orn.
+# footer surum numarasi bir onceki surumu gostermeye devam etti). Bu yuzden
+# app (serve/php-fpm) her baslangicta cache'i temizleyip yeniden olusturur.
+# Sadece APP_ENV=local disinda (prod/staging): yerel gelistirmede .env/view
+# degisikliklerinin container yeniden baslatilmadan da yansimasi gerekir.
+# www-data olarak calisir ki storage/logs altinda root'a ait dosya olusmasin.
+if [ "${APP_ENV:-production}" != "local" ] && { [ "$1" = "serve" ] || [ "$1" = "php-fpm" ]; }; then
+    su -s /bin/sh www-data -c "php artisan view:clear"
+    su -s /bin/sh www-data -c "php artisan config:clear"
+    su -s /bin/sh www-data -c "php artisan cache:clear"
+    su -s /bin/sh www-data -c "php artisan view:cache"
+    su -s /bin/sh www-data -c "php artisan config:cache"
+fi
+
+# app (serve = nginx + php-fpm) her baslangicta bekleyen migration'lari
+# uygular; ilk kurulum ve surum yukseltmesi elle adim gerektirmez. Onceden
+# sadece hazir imajda (SEO_AI_CHECKER_RELEASE=1) calisiyordu; bind-mount'lu
+# prod kurulumunda (docker-compose.yml) migrate elle calistirilmadigi icin
+# yeni surumun tablolari olusmadan footer/kod guncellenebiliyor, sonraki
+# istek "no such table" ile 500 veriyordu (orn. 1.1.5 page_audit_runs).
 # RUN_MIGRATIONS=false ile kapatilir. www-data olarak calisir ki
 # storage/logs altinda root'a ait dosya olusmasin.
-if [ "${SEO_AI_CHECKER_RELEASE:-}" = "1" ] && [ "${RUN_MIGRATIONS:-true}" = "true" ] && { [ "$1" = "serve" ] || [ "$1" = "php-fpm" ]; }; then
+if [ "${RUN_MIGRATIONS:-true}" = "true" ] && { [ "$1" = "serve" ] || [ "$1" = "php-fpm" ]; }; then
     su -s /bin/sh www-data -c "php artisan migrate --force --no-interaction"
 fi
 

@@ -8,6 +8,23 @@ every release tag (see [Docker installation steps](docs/docker-install.md)).
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-08
+
+### Fixed
+
+- The `app` container now clears and rebuilds the compiled view/config cache
+  on every start outside local development, so a deploy no longer leaves
+  the footer version (and other cached output) one release behind.
+- The `app` container now runs pending migrations on every start regardless
+  of how it is deployed (previously only the ready-made release image did
+  this), so a new release's tables exist before the first request instead
+  of 500ing with "no such table". This also fixes page audits (added in
+  1.1.5) 500ing on deployments that don't run `artisan migrate` by hand.
+
+### Changed
+
+- The footer and MCP server report version 1.1.6.
+
 ## [1.1.5] - 2026-12-08
 
 ### Added

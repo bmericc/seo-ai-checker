@@ -9,6 +9,25 @@ sürüm tag'i için Docker imajları yayınlanır (bkz.
 
 ## [Yayınlanmamış]
 
+## [1.1.6] - 2026-12-08
+
+### Düzeltildi
+
+- `app` container'ı artık yerel geliştirme dışında her başlangıçta derlenmiş
+  view/config cache'ini temizleyip yeniden oluşturuyor; böylece bir deploy
+  sonrasında footer sürümü (ve diğer önbelleklenmiş çıktı) bir önceki
+  sürümde takılı kalmıyor.
+- `app` container'ı artık nasıl deploy edildiğine bakmaksızın (önceden
+  sadece hazır imaj çalıştırıyordu) her başlangıçta bekleyen migration'ları
+  uyguluyor; böylece yeni sürümün tabloları ilk istekten önce hazır olur,
+  "no such table" ile 500 vermez. Bu, 1.1.5'te eklenen sayfa analizinin
+  `artisan migrate` elle çalıştırılmayan deploy'larda 500 vermesini de
+  düzeltir.
+
+### Değişti
+
+- Footer ve MCP sunucusu sürüm 1.1.6 bildiriyor.
+
 ## [1.1.5] - 2026-12-08
 
 ### Eklenenler
