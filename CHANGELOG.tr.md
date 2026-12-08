@@ -9,6 +9,27 @@ sürüm tag'i için Docker imajları yayınlanır (bkz.
 
 ## [Yayınlanmamış]
 
+## [1.1.5] - 2026-12-08
+
+### Eklenenler
+
+- Kanıtlar, başlık ağacı, yapılandırılmış veri tanıları ve öncelikli düzeltmeler
+  içeren ayrıntılı ana sayfa ve sayfa analizleri.
+- Son ve önceki 28 günlük dönemleri karşılaştıran Search Console fırsatları.
+- Gruplanmış site sorunları, dahili bağlantı kontrolleri ve analiz değişiklik geçmişi.
+- Mobil API'de sayfa analizleri; haftalık raporlarda yeni ve çözülen bulgular.
+
+### Değişenler
+
+- Sayfa alt bilgisi ve MCP sunucusu 1.1.5 sürümünü gösteriyor.
+
+### Yükseltme notları
+
+- Güncellemeden sonra `php artisan migrate` ve `php artisan queue:restart`
+  çalıştırın. Zamanlayıcı ve asenkron kuyruk işçisi çalışır durumda olmalıdır.
+- Sunucuyu mobil uygulama güncellemesinden önce yayımlayın. Sınırlar ve kurulum
+  ayrıntıları için [sayfa analizleri](docs/page-insights.tr.md) belgesine bakın.
+
 ## [1.1.4] - 2026-12-02
 
 ### Değişenler
@@ -163,7 +184,8 @@ sürüm tag'i için Docker imajları yayınlanır (bkz.
   ve Docker Hub'a (`bmericc/seo-ai-checker`) yayınlanır. Kuyruk işçisi ve
   zamanlayıcı aynı imajı kullanır.
 
-[Yayınlanmamış]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...HEAD
+[Yayınlanmamış]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.1...v1.1.2

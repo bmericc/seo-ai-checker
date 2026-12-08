@@ -8,6 +8,27 @@ every release tag (see [Docker installation steps](docs/docker-install.md)).
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-08
+
+### Added
+
+- Detailed homepage and page audits with supporting evidence, heading outlines,
+  structured-data diagnostics and prioritized fixes.
+- Search Console opportunities comparing recent and previous 28-day periods.
+- Grouped site issues, internal link checks and audit change history.
+- Page insights in the mobile API and new/resolved findings in weekly reports.
+
+### Changed
+
+- The footer and MCP server report version 1.1.5.
+
+### Upgrade notes
+
+- Run `php artisan migrate` and `php artisan queue:restart` after updating.
+  Keep the scheduler and an asynchronous queue worker running.
+- Deploy the server before the companion mobile update. See
+  [page insights](docs/page-insights.md) for limits and deployment details.
+
 ## [1.1.4] - 2026-12-02
 
 ### Changed
@@ -158,7 +179,8 @@ First public release.
   and Docker Hub (`bmericc/seo-ai-checker`); queue worker and scheduler use
   the same image.
 
-[Unreleased]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/bmericc/seo-ai-checker/compare/v1.1.1...v1.1.2
