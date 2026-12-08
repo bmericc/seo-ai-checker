@@ -35,6 +35,7 @@ final class ChangeFeed
         $items = [];
 
         foreach ($domains as $domain) {
+            array_push($items, ...\App\Services\Audit\AuditChanges::feed($domain, $days));
             $result = $this->changes->forDomain($domain, $days);
 
             foreach ([...$result['losses'], ...$result['gains']] as $change) {

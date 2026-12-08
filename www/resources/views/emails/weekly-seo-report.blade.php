@@ -138,6 +138,15 @@
                             </td>
                         </tr>
 
+                        @if(count($report['audit_events'] ?? []) || count($report['opportunities'] ?? []))
+                        <tr><td style="padding:16px 28px;">
+                            <h3>{{ __('audit.history') }}</h3>
+                            @foreach($report['audit_events'] ?? [] as $event)<p>{{ \App\Services\Audit\AuditChanges::title($event) }} — {{ $event->data['url'] }}</p>@endforeach
+                            <h3>{{ __('audit.opportunities') }}</h3>
+                            @foreach($report['opportunities'] ?? [] as $item)<p>{{ __('audit.'.$item['type']) }} — {{ $item['url'] }}</p>@endforeach
+                            <a href="{{ route('domains.audit',$report['domain']) }}">{{ __('audit.details') }}</a>
+                        </td></tr>
+                        @endif
                         @if (!empty($report['keywords']))
                             <tr>
                                 <td style="padding:4px 28px 20px;">

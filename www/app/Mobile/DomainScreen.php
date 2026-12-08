@@ -58,7 +58,7 @@ final class DomainScreen
      * Web'deki domain sayfasiyla ayni sekmeler (bkz. domains/show.blade.php).
      * "pages" yalnizca site haritasinda sayfa varsa listelenir.
      */
-    public const TABS = ['overview', 'keywords', 'health', 'ai', 'pages', 'indexnow', 'competitors', 'backlinks', 'history', 'info'];
+    public const TABS = ['overview', 'keywords', 'health', 'ai', 'pages', 'opportunities', 'indexnow', 'competitors', 'backlinks', 'history', 'info'];
 
     /**
      * @return array<string, mixed>
@@ -71,11 +71,14 @@ final class DomainScreen
         $tab = in_array($tab, array_column($tabs, 'key'), true) ? $tab : 'overview';
         $webUrl = route('domains.show', $domain).($tab === 'overview' ? '' : '#tab-'.$tab);
 
+        if ($tab === 'opportunities') $webUrl = route('domains.audit', $domain).'#opportunities';
+
         $sections = match ($tab) {
             'keywords' => DomainTabs::keywords($domain, $webUrl),
             'health' => DomainTabs::health($domain, $webUrl),
             'ai' => DomainTabs::ai($domain, $webUrl),
-            'pages' => DomainTabs::pages($domain, $webUrl),
+            'pages' => [...PageInsights::pages($domain), ...DomainTabs::pages($domain, $webUrl)],
+            'opportunities' => PageInsights::opportunities($domain),
             'indexnow' => DomainTabs::indexNow($domain, $webUrl),
             'competitors' => DomainTabs::competitors($domain, $webUrl),
             'backlinks' => DomainTabs::backlinks($domain, $webUrl),
@@ -113,6 +116,7 @@ final class DomainScreen
             'health' => __('Site sağlığı'),
             'ai' => __('Yapay zekâ görünürlüğü'),
             'pages' => __('Sayfalar'),
+            'opportunities' => __('audit.opportunities'),
             'indexnow' => __('Hızlı indeksleme'),
             'competitors' => __('Rakipler'),
             'backlinks' => __('Backlink'),
@@ -120,10 +124,8 @@ final class DomainScreen
             'info' => __('Domain bilgisi'),
         ];
         $badges = ['keywords' => $domain->keywords->count(), 'health' => count($health->issues) ?: null];
-        $hasPages = $domain->sitemapUrls()->exists();
 
         return collect(self::TABS)
-            ->reject(fn (string $key) => $key === 'pages' && !$hasPages)
             ->map(fn (string $key) => ['key' => $key, 'label' => $labels[$key], 'badge' => $badges[$key] ?? null])
             ->values()
             ->all();

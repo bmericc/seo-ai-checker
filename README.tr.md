@@ -148,6 +148,8 @@ Google girişini kurmak için [Web Arayüzü](docs/web-dashboard.md) sayfasına 
 
 ## Dokümantasyon
 
+- [Sayfa analizi ve mobil raporlar](docs/page-insights.tr.md) — kurulum, kapsam ve API uyumluluğu.
+
 - [Özellik rehberi](docs/features.tr.md) — ekran görüntüleriyle ekran ekran
   anlatım: her bölüm ne gösterir, hangi API'yi ister.
 - [Docker kurulum adımları](docs/docker-install.tr.md) — hazır imajla veya

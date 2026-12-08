@@ -122,6 +122,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/domains/{domain}/keyword-metrics/refresh', [DomainController::class, 'refreshKeywordMetrics'])->name('domains.keyword-metrics.refresh');
     Route::post('/domains/{domain}/llm-api-keys', [DomainController::class, 'storeLlmApiKey'])->name('domains.llm-api-keys.store');
     Route::delete('/domains/{domain}/llm-api-keys/{llmApiKey}', [DomainController::class, 'destroyLlmApiKey'])->name('domains.llm-api-keys.destroy');
+    Route::get('/domains/{domain}/audit', [\App\Http\Controllers\PageAuditController::class, 'show'])->name('domains.audit');
+    Route::post('/domains/{domain}/audit', [\App\Http\Controllers\PageAuditController::class, 'start'])->middleware('throttle:6,1')->name('domains.audit.start');
+    Route::post('/domains/{domain}/opportunities/refresh', [\App\Http\Controllers\PageAuditController::class, 'refresh'])->middleware('throttle:3,1')->name('domains.opportunities.refresh');
     Route::get('/domains/{domain}/lighthouse-report', [LighthouseReportController::class, 'show'])->name('domains.lighthouse-report');
     Route::post('/domains/{domain}/lighthouse-report/start', [LighthouseReportController::class, 'start'])->name('domains.lighthouse-report.start');
     Route::post('/domains/{domain}/lighthouse-report/start-onpage', [LighthouseReportController::class, 'startOnPage'])->name('domains.lighthouse-report.start-onpage');

@@ -48,7 +48,10 @@ final class WeeklySeoReportBuilder
         $latestDomainCheck = $domainChecks->first();
         $previousDomainCheck = $domainChecks->get(1);
 
-        if (empty($keywordRows) && $latestDomainCheck === null) {
+        $auditEvents = $domain->auditEvents()->where('created_at', '>=', now()->subDays(7))->where(fn ($q) => $q->where('direction', 'resolved')->orWhere(fn ($q) => $q->where('direction', 'new')->where('severity', 'high')))->latest('id')->limit(20)->get();
+        $opportunities = array_slice($domain->opportunitySnapshots()->where('created_at','>=',now()->subDays(2))->latest('id')->first()?->data['items'] ?? [], 0, 3);
+
+        if (empty($keywordRows) && $latestDomainCheck === null && $auditEvents->isEmpty() && !$opportunities) {
             return null;
         }
 
@@ -59,6 +62,8 @@ final class WeeklySeoReportBuilder
             'drift_changes' => ($latestDomainCheck && $previousDomainCheck)
                 ? $this->drift->diff($latestDomainCheck, $previousDomainCheck)
                 : [],
+            'audit_events' => $auditEvents,
+            'opportunities' => $opportunities,
             'keywords' => $keywordRows,
             'aggregates' => $this->aggregates($keywordRows, (bool) $domain->llm_visibility_enabled),
         ];

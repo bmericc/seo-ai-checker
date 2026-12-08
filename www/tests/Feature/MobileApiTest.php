@@ -158,9 +158,9 @@ class MobileApiTest extends TestCase
         $overview = $this->getJson(route('api.v1.domains.screen', $domain))->assertOk();
         $keys = array_column($overview->json('tabs'), 'key');
 
-        // Site haritasinda sayfa yokken "Sayfalar" sekmesi listelenmez.
-        $this->assertNotContains('pages', $keys);
-        $this->assertSame(['overview', 'keywords', 'health', 'ai', 'indexnow', 'competitors', 'backlinks', 'history', 'info'], $keys);
+        // Homepage analysis remains available without a sitemap.
+        $this->assertContains('pages', $keys);
+        $this->assertSame(['overview', 'keywords', 'health', 'ai', 'pages', 'opportunities', 'indexnow', 'competitors', 'backlinks', 'history', 'info'], $keys);
         $this->assertSame(1, $overview->json('tabs.1.badge'));
 
         foreach ($keys as $key) {
@@ -182,7 +182,7 @@ class MobileApiTest extends TestCase
         $this->assertSame('kv', $info->json('sections.0.type'));
         $this->assertSame('example.com', $info->json('sections.0.data.items.0.value'));
 
-        $this->getJson(route('api.v1.domains.screen', ['domain' => $domain, 'tab' => 'pages']))->assertJsonPath('tab', 'overview');
+        $this->getJson(route('api.v1.domains.screen', ['domain' => $domain, 'tab' => 'pages']))->assertJsonPath('tab', 'pages');
         $this->getJson(route('api.v1.domains.screen', ['domain' => $domain, 'tab' => 'nope']))->assertJsonPath('tab', 'overview');
     }
 

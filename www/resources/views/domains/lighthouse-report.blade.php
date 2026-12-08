@@ -24,6 +24,7 @@
 @endsection
 
 @section('content')
+    <a class="btn btn-outline-primary mb-3" href="{{ route('domains.audit',$domain) }}">{{ __('audit.title') }}</a>
     @if ($sitemapUrls->isEmpty())
         <div class="card">
             <div class="empty">

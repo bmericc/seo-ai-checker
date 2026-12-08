@@ -35,6 +35,10 @@ class Domain extends Model
 
     protected $hidden = ['indexnow_key'];
 
+    public function auditRuns(): HasMany { return $this->hasMany(PageAuditRun::class); }
+    public function auditEvents(): HasMany { return $this->hasMany(PageAuditEvent::class); }
+    public function opportunitySnapshots(): HasMany { return $this->hasMany(GscOpportunitySnapshot::class); }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

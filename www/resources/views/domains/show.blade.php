@@ -93,9 +93,7 @@
         <li class="nav-item" role="presentation"><a href="#tab-keywords" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-key me-1"></i>{{ __('Anahtar kelimeler') }} <span class="badge bg-secondary-lt ms-1">{{ $domain->keywords->count() }}</span></a></li>
         <li class="nav-item" role="presentation"><a href="#tab-health" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-heart-rate-monitor me-1"></i>{{ __('Site sağlığı') }}@if (count($health->issues) > 0) <span class="badge bg-warning-lt ms-1">{{ count($health->issues) }}</span>@endif</a></li>
         <li class="nav-item" role="presentation"><a href="#tab-ai" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-sparkles me-1"></i>{{ __('Yapay zekâ görünürlüğü') }}</a></li>
-        @if ($hasSitemapPages)
             <li class="nav-item" role="presentation"><a href="#tab-pages" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-files me-1"></i>{{ __('Sayfalar') }}</a></li>
-        @endif
         <li class="nav-item" role="presentation"><a href="#tab-indexnow" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-bolt me-1"></i>{{ __('Hızlı indeksleme') }}</a></li>
         <li class="nav-item" role="presentation"><a href="#tab-competitors" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-users me-1"></i>{{ __('Rakipler') }}</a></li>
         <li class="nav-item" role="presentation"><a href="#tab-backlinks" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false"><i class="ti ti-link me-1"></i>{{ __('Backlink') }}</a></li>
@@ -1064,8 +1062,8 @@
         @endif
     </div>
 
-    @if ($sitemapUrlCounts['active'] + $sitemapUrlCounts['removed'] > 0)
     <div class="tab-pane" id="tab-pages" role="tabpanel">
+        <div class="card mb-3"><div class="card-body d-flex flex-wrap gap-3"><a href="{{ route('domains.audit',$domain) }}">{{ __('audit.title') }}</a><a href="{{ route('domains.audit',$domain) }}#opportunities">{{ __('audit.opportunities') }}</a></div></div>
         <div class="card mb-4">
             <div class="card-header">
                 <h3 class="card-title">{{ __('Keşfedilen Sayfalar (Sitemap)') }}</h3>
@@ -1122,8 +1120,6 @@
         </div>
     </div>
 
-    @endif
-
     <div class="tab-pane" id="tab-competitors" role="tabpanel">
         @include('domains.partials.competitors')
 
@@ -1135,6 +1131,7 @@
     </div>
 
     <div class="tab-pane" id="tab-history" role="tabpanel">
+    <a class="btn btn-outline-primary mb-3" href="{{ route('domains.audit',$domain) }}#history">{{ __('audit.history') }}</a>
     <div class="card mb-4">
         <div class="card-header">
             <h3 class="card-title">{{ __('Geçmiş Skorlar') }}</h3>

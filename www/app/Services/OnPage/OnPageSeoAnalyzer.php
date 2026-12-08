@@ -34,6 +34,11 @@ final class OnPageSeoAnalyzer
         $fetchTimeMs = (microtime(true) - $start) * 1000;
 
         $html = (string) $response->getBody();
+        return $this->analyzeHtml($url, $html, $keyword, $fetchTimeMs);
+    }
+
+    public function analyzeHtml(string $url, string $html, ?string $keyword = null, float $fetchTimeMs = 0): OnPageSeoResult
+    {
         $crawler = new Crawler($html, $url);
 
         $title = $this->firstText($crawler, 'title');

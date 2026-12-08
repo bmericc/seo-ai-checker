@@ -139,6 +139,8 @@ Continue with [Web dashboard](docs/web-dashboard.md) to set up Google login.
 
 ## Documentation
 
+- [Page insights and mobile reports](docs/page-insights.md) — deployment, coverage and API compatibility.
+
 - [Feature guide](docs/features.md) — a screen-by-screen tour with
   screenshots: what each part shows and which API it needs.
 - [Docker installation steps](docs/docker-install.md) — step-by-step

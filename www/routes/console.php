@@ -31,3 +31,5 @@ Schedule::command('backlinks:sync-crawlgraph')
 Schedule::command('keywords:collect-queued-serp')
     ->everyFiveMinutes()
     ->withoutOverlapping();
+
+Schedule::command('insights:refresh')->dailyAt('06:00')->withoutOverlapping();
